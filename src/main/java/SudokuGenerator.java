@@ -5,7 +5,6 @@ public class SudokuGenerator {
     private static final int SIZE = 9;
     private static final int EMPTY = 0;
     private int[][] grid = new int[SIZE][SIZE];
-    private Random random = new Random();
 
     public int[][] generate() {
         fillGrid(0, 0);

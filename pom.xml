@@ -7,9 +7,10 @@
 
     <groupId>de.deinname</groupId>
     <artifactId>sudoku-pdf</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0.1</version>
     <build>
         <plugins>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
@@ -30,9 +31,51 @@
                     </execution>
                 </executions>
             </plugin>
+
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+
+                <executions>
+                    <execution>
+                        <id>build-installer</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+
+                        <configuration>
+                            <executable>jpackage</executable>
+                            <arguments>
+                                <argument>--input</argument>
+                                <argument>${project.build.directory}</argument>
+
+                                <argument>--main-jar</argument>
+                                <argument>${project.build.finalName}.jar</argument>
+
+                                <argument>--name</argument>
+                                <argument>SudokuApp</argument>
+
+                                <argument>--type</argument>
+                                <argument>msi</argument>
+
+                                <argument>--app-version</argument>
+                                <argument>${project.version}</argument>
+
+                                <argument>--win-shortcut</argument>
+                                <argument>--win-menu</argument>
+
+                                <argument>--icon</argument>
+                                <argument>${project.basedir}/src/main/resources/icons/sudoku_icon.ico</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
         </plugins>
     </build>
-
 
     <dependencies>
         <dependency>
